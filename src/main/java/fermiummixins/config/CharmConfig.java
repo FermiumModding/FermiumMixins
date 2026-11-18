@@ -69,8 +69,9 @@ public class CharmConfig {
 	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.charm.cratedropoff.json", defaultValue = false)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.Quark_MODID,
+			modName = "quark",
 			desired = true,
-			reason = "Requires mod to properly function"
+			reason = "Requires original Quark, already fixed in Quark: RotN Edition"
 	)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.Charm_MODID,

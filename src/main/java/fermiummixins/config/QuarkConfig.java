@@ -187,8 +187,9 @@ public class QuarkConfig {
 	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.quark.monsterboxperformance.json", defaultValue = false)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.Quark_MODID,
+			modName = "quark",
 			desired = true,
-			reason = "Requires mod to properly function"
+			reason = "Requires original Quark, already fixed in Quark: RotN Edition"
 	)
 	public boolean monsterBoxPerformance = false;
 	
