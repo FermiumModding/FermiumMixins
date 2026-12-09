@@ -1,41 +1,31 @@
 package fermiummixins.mixin.quark;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import net.minecraft.util.math.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
 import vazkii.quark.world.world.MultiChunkFeatureGenerator;
-
-import java.util.function.Consumer;
 
 @Mixin(MultiChunkFeatureGenerator.class)
 public abstract class MultiChunkFeatureGenerator_LagMixin {
-	
-	@Shadow(remap = false) public abstract boolean shouldOffset();
-	
+
 	/**
-	 * @author fonnymunkey
-	 * @reason make iteration use mutable for performance
+	 * Reuse one mutable pos for all blocks of the chunk instead of allocating a new one per block
 	 */
-	@Overwrite(remap = false)
-	public void forEachChunkBlock(int chunkX, int chunkZ, int minY, int maxY, Consumer<BlockPos> func) {
-		BlockPos.MutableBlockPos first = new BlockPos.MutableBlockPos(chunkX * 16, 0, chunkZ * 16);
-		minY = Math.max(1, minY);
-		maxY = Math.min(255, maxY);
-		if(this.shouldOffset()) {
-			first.setPos(first.getX() + 8, first.getY(), first.getZ() + 8);
+	@WrapOperation(
+			method = "forEachChunkBlock",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/BlockPos;add(III)Lnet/minecraft/util/math/BlockPos;", ordinal = 1, remap = true),
+			remap = false
+	)
+	private BlockPos fermiummixins_quarkMultiChunkFeatureGenerator_forEachChunkBlock_mutable(BlockPos first, int x, int y, int z, Operation<BlockPos> original, @Share("mutable") LocalRef<BlockPos.MutableBlockPos> mutable) {
+		BlockPos.MutableBlockPos pos = mutable.get();
+		if(pos == null) {
+			pos = new BlockPos.MutableBlockPos();
+			mutable.set(pos);
 		}
-		
-		int startX = first.getX();
-		int startY = first.getY();
-		int startZ = first.getZ();
-		
-		for(int x = 0; x < 16; ++x) {
-			for(int y = minY; y < maxY; ++y) {
-				for(int z = 0; z < 16; ++z) {
-					func.accept(first.setPos(startX + x, startY + y, startZ + z));
-				}
-			}
-		}
+		return pos.setPos(first.getX() + x, first.getY() + y, first.getZ() + z);
 	}
 }
