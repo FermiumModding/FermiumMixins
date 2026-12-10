@@ -538,6 +538,7 @@ public class VanillaConfig {
 	@Config.Name("Block Storage Optifine Lag Fix (Vanilla)")
 	@Config.RequiresMcRestart
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.blockstorageoptifine.json", defaultValue = false)
+	@MixinConfig.CompatHandling(modid = "optifine", desired = true, reason = "Only matters if optifine is present")
 	public boolean blockStorageOptifineLagFix = false;
 
 	@Config.Comment("Fixes server entity velocity being limited when sending velocity update packets to clients, making fast projectiles visibly strafe sideways when shot in specific directions")
