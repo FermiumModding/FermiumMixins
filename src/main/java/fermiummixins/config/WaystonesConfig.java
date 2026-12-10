@@ -26,6 +26,11 @@ public class WaystonesConfig {
 			"Requires \"Rework Waystone Used Name Check (Waystones)\" enabled")
 	@Config.Name("Village Waystones Remove Biome Name")
 	public boolean villageWaystoneRemoveBiome = false;
+	
+	@Config.Comment("Allows for ignoring already used names, may further improve performance on large maps but results in repeated names" + "\n" +
+			"Requires \"Rework Waystone Used Name Check (Waystones)\" enabled")
+	@Config.Name("Waystones Ignore Used Names")
+	public boolean waystonesIgnoreUsedNames = false;
 
 	@Config.Comment("Fixes a bug that makes it impossible to reorder waystones correctly if a player has access to more than 127 waystones.")
 	@Config.Name("Fix Waystone Swapping (Waystones)")
