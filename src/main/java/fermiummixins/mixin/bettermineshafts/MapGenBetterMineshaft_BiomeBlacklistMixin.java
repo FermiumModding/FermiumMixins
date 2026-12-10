@@ -1,27 +1,21 @@
 package fermiummixins.mixin.bettermineshafts;
 
-import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.yungnickyoung.minecraft.bettermineshafts.world.MapGenBetterMineshaft;
 import fermiummixins.handlers.ConfigHandler;
-import net.minecraft.world.biome.Biome;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.gen.structure.MapGenMineshaft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(MapGenBetterMineshaft.class)
-public abstract class MapGenBetterMineshaft_BiomeBlacklistMixin {
+@Mixin(value = MapGenBetterMineshaft.class, priority = 1001) // 1001 to be valid after worldgen_mixins overwrite
+public abstract class MapGenBetterMineshaft_BiomeBlacklistMixin extends MapGenMineshaft {
 	
-	@Inject(
+	@ModifyReturnValue(
 			method = "canSpawnStructureAtCoords",
-			at = @At("RETURN"),
-			cancellable = true
+			at = @At("RETURN")
 	)
-	private void fermiummixins_betterMineshaftsMapGenBetterMineshaft_canSpawnStructureAtCoords_blacklist(int chunkX, int chunkZ, CallbackInfoReturnable<Boolean> cir, @Local Biome biome) {
-		if(cir.getReturnValue()) {
-			if(ConfigHandler.BETTERMINESHAFTS_CONFIG.isMineshaftsBlacklistedFromBiome(biome)) {
-				cir.setReturnValue(false);
-			}
-		}
+	private boolean fermiummixins_betterMineshaftsMapGenBetterMineshaft_canSpawnStructureAtCoords_blacklist(boolean canSpawn, int chunkX, int chunkZ) {
+		return canSpawn && !ConfigHandler.BETTERMINESHAFTS_CONFIG.isMineshaftsBlacklistedFromBiome(this.world.getBiomeProvider().getBiome(new BlockPos((chunkX << 4) + 8, 64, (chunkZ << 4) + 8)));
 	}
 }

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-@Mixin(MapGenBetterMineshaft.class)
+@Mixin(value = MapGenBetterMineshaft.class, priority = 1001) // 1001 to be valid after worldgen_mixins overwrite
 public abstract class MapGenBetterMineshaft_PerformanceMixin extends MapGenMineshaft {
 	
 	@Redirect(
