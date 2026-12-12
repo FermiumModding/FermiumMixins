@@ -60,6 +60,8 @@ public abstract class WorldServer_UnloadEntitiesInEmptyWorld extends World {
             tileEntitiesToBeRemoved.clear();
         }
 
+        ((WorldAccessor) this).setProcessingLoadedTiles(false);
+
         this.profiler.endSection();
         this.profiler.endSection();
     }
