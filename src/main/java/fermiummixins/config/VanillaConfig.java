@@ -614,7 +614,8 @@ public class VanillaConfig {
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.lootallowsunknownitems.json", defaultValue = false)
 	public boolean lootAllowsUnknownItems = false;
 
-	@Config.Comment("A modern version of \"fixWorldEntityCleanup\" by FoamFix. Made because the one by FoamFix was rarely creating ConcurrentModificationException crashes due to being older than the forge code it fixed.")
+	@Config.Comment("A modern version of \"fixWorldEntityCleanup\" by FoamFix. Made because the one by FoamFix was rarely creating ConcurrentModificationException crashes due to being older than the forge code it fixed." + "\n" +
+			"If FoamFix is installed, disable \"fixWorldEntityCleanup\" in its config, otherwise FoamFix's version keeps doing the cleanup before this one runs")
 	@Config.Name("Unload Entities on empty world (Vanilla)")
 	@Config.RequiresMcRestart
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.unloadentities.json", defaultValue = false)
