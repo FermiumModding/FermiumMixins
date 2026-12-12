@@ -1,36 +1,24 @@
 package fermiummixins.mixin.doomlikedungeons;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import jaredbgreat.dldungeons.builder.Builder;
 import jaredbgreat.dldungeons.planner.Dungeon;
-import jaredbgreat.dldungeons.util.cache.Coords;
-import jaredbgreat.dldungeons.util.cache.WeakCache;
-import net.minecraft.world.World;
-import org.spongepowered.asm.mixin.Final;
+import jaredbgreat.dldungeons.planner.mapping.MapMatrix;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Builder.class)
 public abstract class Builder_ThemeErrorMixin {
-	
-	@Shadow(remap = false)
-	@Final
-	private static WeakCache<Dungeon> DUNGEON_CACHE;
-	
+
 	/**
-	 * @author fonnymunkey
-	 * @reason fix error during chunk generation in an area where dungeons are blacklisted/have no theme
+	 * Dungeons in areas where they are blacklisted/have no theme have no map
 	 */
-	@Overwrite(remap = false)
-	public static void buildDungeonChunk(int cx, int cz, Coords dc, World world) throws Throwable {
-		Dungeon dungeon = DUNGEON_CACHE.get(dc);
-		if(dungeon == null) {
-			dungeon = new Dungeon(world, dc);
-			DUNGEON_CACHE.add(dungeon);
-		}
-		
-		if(dungeon != null && dungeon.map != null) {
-			dungeon.map.buildInChunk(dungeon, cx, cz);
-		}
+	@WrapWithCondition(
+			method = "buildDungeonChunk",
+			at = @At(value = "INVOKE", target = "Ljaredbgreat/dldungeons/planner/mapping/MapMatrix;buildInChunk(Ljaredbgreat/dldungeons/planner/Dungeon;II)V"),
+			remap = false
+	)
+	private static boolean fermiummixins_doomlikeDungeonsBuilder_buildDungeonChunk_noMap(MapMatrix instance, Dungeon dungeon, int cx, int cz) {
+		return instance != null;
 	}
 }

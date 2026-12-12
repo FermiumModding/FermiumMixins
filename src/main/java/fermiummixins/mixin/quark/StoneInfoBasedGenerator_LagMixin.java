@@ -1,39 +1,41 @@
 package fermiummixins.mixin.quark;
 
-import net.minecraft.block.state.IBlockState;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import vazkii.quark.world.feature.RevampStoneGen;
-import vazkii.quark.world.world.MultiChunkFeatureGenerator;
 import vazkii.quark.world.world.StoneInfoBasedGenerator;
 
-import java.util.Random;
-import java.util.function.Supplier;
-
 @Mixin(StoneInfoBasedGenerator.class)
-public abstract class StoneInfoBasedGenerator_LagMixin extends MultiChunkFeatureGenerator {
-	
-	@Shadow(remap = false) @Final public Supplier<RevampStoneGen.StoneInfo> infoSupplier;
-	
-	@Shadow(remap = false) public abstract boolean canPlaceBlock(World world, BlockPos pos);
-	
-	@Shadow(remap = false) @Final private IBlockState state;
-	
+public abstract class StoneInfoBasedGenerator_LagMixin {
+
 	/**
-	 * @author fonnymunkey
-	 * @reason fix check ordering and mutable for performance
+	 * Check the cheap distance before the block state lookup
 	 */
-	@Overwrite(remap = false)
-	public void generateChunkPart(BlockPos src, Random random, int chunkX, int chunkZ, World world) {
-		RevampStoneGen.StoneInfo info = this.infoSupplier.get();
-		this.forEachChunkBlock(chunkX, chunkZ, info.lowerBound - info.clusterSize, info.upperBound + info.clusterSize, (pos) -> {
-			if(pos.distanceSq(src) < (double)(info.clusterSize * info.clusterSize) && this.canPlaceBlock(world, pos)) {
-				world.setBlockState(pos.toImmutable(), this.state, 0);
-			}
-		});
+	@WrapOperation(
+			method = "lambda$generateChunkPart$0",
+			at = @At(value = "INVOKE", target = "Lvazkii/quark/world/world/StoneInfoBasedGenerator;canPlaceBlock(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z"),
+			remap = false
+	)
+	private boolean fermiummixins_quarkStoneInfoBasedGenerator_generateChunkPart_distanceFirst(StoneInfoBasedGenerator instance, World world, BlockPos pos, Operation<Boolean> original, @Local(argsOnly = true, ordinal = 0) BlockPos src, @Local(argsOnly = true) RevampStoneGen.StoneInfo info) {
+		return pos.distanceSq(src) < (double)(info.clusterSize * info.clusterSize) && original.call(instance, world, pos);
+	}
+
+	/**
+	 * forEachChunkBlock passes a mutable pos (MultiChunkFeatureGenerator_LagMixin)
+	 */
+	@ModifyArg(
+			method = "lambda$generateChunkPart$0",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;setBlockState(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z", remap = true),
+			index = 0,
+			remap = false
+	)
+	private BlockPos fermiummixins_quarkStoneInfoBasedGenerator_generateChunkPart_immutable(BlockPos pos) {
+		return pos.toImmutable();
 	}
 }

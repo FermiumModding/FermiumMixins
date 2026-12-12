@@ -20,6 +20,9 @@ public class ConfigHandler {
 	@Config.Name("AstikorCarts Config")
 	public static final AstikorCartsConfig ASTIKORCARTS_CONFIG = new AstikorCartsConfig();
 	
+	@Config.Name("AutoRegLib Config")
+	public static final AutoRegLibConfig AUTOREGLIB_CONFIG = new AutoRegLibConfig();
+	
 	@Config.Name("Battletowers Config")
 	public static final BattletowersConfig BATTLETOWERS_CONFIG = new BattletowersConfig();
 	
@@ -97,6 +100,12 @@ public class ConfigHandler {
 	
 	@Config.Name("ForgottenItems Config")
 	public static final ForgottenItemsConfig FORGOTTENITEMS_CONFIG = new ForgottenItemsConfig();
+	
+	@Config.Name("GalactiCraft Config")
+	public static final GalactiCraftConfig GALACTICRAFT_CONFIG = new GalactiCraftConfig();
+
+	@Config.Name("InControl Config")
+	public static final InControlConfig INCONTROL_CONFIG = new InControlConfig();
 	
 	@Config.Name("InfernalMobs Config")
 	public static final InfernalMobsConfig INFERNALMOBS_CONFIG = new InfernalMobsConfig();
@@ -177,12 +186,17 @@ public class ConfigHandler {
 		public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
 			if(event.getModID().equals(FermiumMixins.MODID)) {
 				ConfigManager.sync(FermiumMixins.MODID, Config.Type.INSTANCE);
-				ConfigHandler.ADVANCEDROCKETRY_CONFIG.refreshConfig();
-				ConfigHandler.BETTERMINESHAFTS_CONFIG.refreshConfig();
-				ConfigHandler.DRAMATICTREES_CONFIG.refreshConfig();
-				ConfigHandler.RESKILLABLE_CONFIG.refreshConfig();
-				ConfigHandler.VANILLA_CONFIG.refreshConfig();
+				refreshConfigs();
 			}
 		}
+	}
+
+	public static void refreshConfigs(){
+		ConfigHandler.ADVANCEDROCKETRY_CONFIG.refreshConfig();
+		ConfigHandler.BETTERMINESHAFTS_CONFIG.refreshConfig();
+		ConfigHandler.DRAMATICTREES_CONFIG.refreshConfig();
+		ConfigHandler.GALACTICRAFT_CONFIG.refreshConfig();
+		ConfigHandler.RESKILLABLE_CONFIG.refreshConfig();
+		ConfigHandler.VANILLA_CONFIG.refreshConfig();
 	}
 }

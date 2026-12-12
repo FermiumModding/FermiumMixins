@@ -193,7 +193,7 @@ public class VanillaConfig {
 	@Config.Name("Respawn Protection Biome Type Blacklist")
 	public String[] respawnProtectionBiomeTypeBlacklist = { "OCEAN" };
 	
-	@Config.Comment("Allows for setting minimum and maximum Gamma values")
+	@Config.Comment("Allows for setting minimum and maximum Gamma values. Automatically clamps ingame gamma to these values.")
 	@Config.Name("Allow Clamping Gamma (Vanilla)")
 	@Config.RequiresMcRestart
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.clampgamma.json", defaultValue = false)
@@ -456,10 +456,14 @@ public class VanillaConfig {
 	
 	@Config.Comment("Allows for overriding entity view distances with alternate values")
 	@Config.Name("Allow Entity View Distance Override (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.viewdistanceoverride.json", defaultValue = false)
 	public boolean allowEntityViewDistanceOverride = false;
 	
 	@Config.Comment("List of entities and the value of their view distance to override with" + "\n" +
 			"Format: entityid=distance" + "\n" +
+			"For vanilla entities, there are some special cases of not-registered entities or whole entity classes: \n" +
+			"Use PLAYER for other players, LIVING for all vanilla living entities, HANGING for all hanging entities like item frames, FISH_HOOK for the fishing hook, FIREBALL for all fireballs, MINECART for all minecarts, ARROW for all arrows.\n" +
 			"Requires \"Allow Entity View Distance Override (Vanilla)\" enabled")
 	@Config.Name("Entity View Distance Override List")
 	public Map<String, Integer> entityViewDistanceOverrideList = new HashMap<String, Integer>() {{
@@ -522,12 +526,93 @@ public class VanillaConfig {
 	@Config.RequiresMcRestart
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.blockstateidentity.json", defaultValue = false)
 	public boolean blockStateIdentityRegistryPatch = false;
-	
+
+	@Config.Comment("Replaces the BlockState hashcode, which is based on its property map, with a unique per-instance integer" + "\n" +
+			"The property map hash is slow to compute and collides heavily between blocks with matching properties, slowing down hash based maps of BlockStates")
+	@Config.Name("BlockState Hashcode Performance (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.blockstatehash.json", defaultValue = false)
+	public boolean blockStateHashcodePerformance = false;
+
 	@Config.Comment("Fixes Optifine adding reflection to block storage methods causing wasted performance")
 	@Config.Name("Block Storage Optifine Lag Fix (Vanilla)")
 	@Config.RequiresMcRestart
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.blockstorageoptifine.json", defaultValue = false)
+	@MixinConfig.CompatHandling(modid = "optifine", desired = true, reason = "Only matters if optifine is present")
 	public boolean blockStorageOptifineLagFix = false;
+
+	@Config.Comment("Fixes server entity velocity being limited when sending velocity update packets to clients, making fast projectiles visibly strafe sideways when shot in specific directions")
+	@Config.Name("Entity Velocity Limit Fix (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.entityvelocitysync.json", defaultValue = false)
+	public boolean entityVelocitySync = false;
+	
+	@Config.Comment("Splits custom packets a client sends that are over 32767 bytes into parts, the way Forge already splits server ones, instead of kicking the client" + "\n" +
+			"For example JEI giving an item with a lot of NBT, like a full Shulker Box" + "\n" +
+			"Needs to be enabled on both client and server")
+	@Config.Name("Large Client Packet Fix (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.largeclientpackets.json", defaultValue = false)
+	public boolean largeClientPackets = false;
+	
+	@Config.Comment("Shortens chat messages too long to send instead of kicking the players receiving them" + "\n" +
+			"For example \"Given [item]\" for an item with a lot of NBT, which carries it all in its hover text")
+	@Config.Name("Oversized Chat Message Fix (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.oversizedchat.json", defaultValue = false)
+	public boolean oversizedChat = false;
+	
+	@Config.Comment("Prints when automatic world saving starts and ends to the log, along with time taken, for better clarity during lag spikes")
+	@Config.Name("Automatic Save Logging (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.autosavelog.json", defaultValue = false)
+	public boolean automaticSaveLogging = false;
+
+	@Config.Comment({
+			"Minimum autosave duration (in ms) for it to be logged.",
+			"Set to 0 to always log.",
+			"Requires \"Automatic Save Logging (Vanilla)\"."
+	})
+	@Config.Name("Automatic Save Logging Threshold (Vanilla)")
+	@Config.RangeInt(min = 0)
+	public int automaticSaveLoggingThreshold = 500;
+	
+	@Config.Comment("Adjusts the server thread priority to max (10) to potentially improve performance when other less important threads are taking up resources")
+	@Config.Name("Server Thread Priority Tweak (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.serverpriority.json", defaultValue = false)
+	public boolean serverThreadPriorityTweak = false;
+	
+	@Config.Comment("Adjusts the client thread priority to high (8) to potentially improve performance when other less important threads are taking up resources" + "\n" +
+			"Warning: It is highly recommended you only enable this if \"Server Thread Priority Tweak (Vanilla)\" is also enabled to avoid degrading server thread performance")
+	@Config.Name("Client Thread Priority Tweak (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.clientpriority.json", defaultValue = false)
+	public boolean clientThreadPriorityTweak = false;
+
+	@Config.Comment("Removes the recipe book button in the player inventory gui for modpacks that want to fully rely on JEI")
+	@Config.Name("Disable Recipe Book (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.disablerecipebook.json", defaultValue = false)
+	public boolean disableRecipeBook = false;
+
+	@Config.Comment("Unlocks all recipes in the vanilla recipe book automatically on first craft. Recommended when \"Nuke Advancements\" is enabled.")
+	@Config.Name("Unlock all Recipes (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.unlockallrecipes.json", defaultValue = false)
+	public boolean unlockAllRecipes = false;
+
+	@Config.Comment("Suppress moved wrongly/moved too quickly log warnings for players and their vehicles.")
+	@Config.Name("Suppress Wrong Movement Warnings (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.suppresswrongmovement.json", defaultValue = false)
+	public boolean suppressWrongMovement = false;
+
+	@Config.Comment("If item entries in loot tables can't be found (for example if the required mod isn't present), instead of ignoring the entire loot table, this fix will just ignore such entries and flag them in the log.")
+	@Config.Name("Loot Allows Unknown Items (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.lootallowsunknownitems.json", defaultValue = false)
+	public boolean lootAllowsUnknownItems = false;
 
 	@Config.Comment("A modern version of \"fixWorldEntityCleanup\" by FoamFix. Made because the one by FoamFix was rarely creating ConcurrentModificationException crashes due to being older than the forge code it fixed.")
 	@Config.Name("Unload Entities on empty world (Vanilla)")
@@ -543,6 +628,7 @@ public class VanillaConfig {
 	private Set<BiomeDictionary.Type> mineshaftBiomeTypeBlacklistSet = null;
 	private Map<Biome, Boolean> respawnBiomeBlacklistMap = null;
 	private Set<BiomeDictionary.Type> respawnBiomeTypeBlacklistSet = null;
+	private final Map<Class<? extends Entity>, Integer> vanillaEntityViewDistanceOverrideCache = new HashMap<>();
 	
 	private Field fieldEntityClassRegistrations = null;
 	private Field fieldTrackingRange = null;
@@ -699,9 +785,24 @@ public class VanillaConfig {
 	}
 	
 	@Nullable
-	private Integer getEntityViewDistanceOverride(ResourceLocation id) {
+	public Integer getEntityViewDistanceOverride(ResourceLocation id) {
 		if(id == null) return null;
 		return this.entityViewDistanceOverrideList.get(id.toString());
+	}
+
+	@Nullable
+	public Integer getEntityViewDistanceOverride(String id) {
+		if(id == null) return null;
+		return this.entityViewDistanceOverrideList.get(id);
+	}
+
+	@Nullable
+	public Integer getCachedVanillaEntityViewDistanceOverride(Entity entity) {
+		return this.vanillaEntityViewDistanceOverrideCache.get(entity.getClass());
+	}
+
+	public void putCachedVanillaEntityViewDistanceOverride(Entity entity, int range) {
+		this.vanillaEntityViewDistanceOverrideCache.put(entity.getClass(), range);
 	}
 	
 	public void refreshConfig() {
@@ -713,6 +814,7 @@ public class VanillaConfig {
 		this.mineshaftBiomeTypeBlacklistSet = null;
 		this.respawnBiomeBlacklistMap = null;
 		this.respawnBiomeTypeBlacklistSet = null;
+		this.vanillaEntityViewDistanceOverrideCache.clear();
 		
 		if(this.allowClampingGamma) this.handleGammaOverrides();
 		if(this.allowEntityViewDistanceOverride) this.handleEntityViewDistanceOverrides();

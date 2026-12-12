@@ -7,8 +7,9 @@ public abstract class ModLoadedUtil {
 	
 	public static final String AdvancedRocketry_MODID = "advancedrocketry";
 	public static final String AnvilPatch_MODID = "anvilpatch";
-	public static final String AstikorCarts_MODID = "astikorcarts";
 	public static final String AquaAcrobatics_MODID = "aquaacrobatics";
+	public static final String AstikorCarts_MODID = "astikorcarts";
+	public static final String AutoRegLib_MODID = "autoreglib";
 	public static final String Battletowers_MODID = "battletowers";
 	public static final String BetterFoliage_MODID = "betterfoliage";
 	public static final String BetterMineshafts_MODID = "bettermineshafts";
@@ -33,11 +34,14 @@ public abstract class ModLoadedUtil {
 	public static final String DynamicSurroundings_MODID = "dsurround";
 	public static final String DynamicSurroundingsHuds_MODID = "dshuds";
 	public static final String ElenaiDodge_MODID = "elenaidodge";
+	public static final String FancyBlockParticles_MODID = "fbp";
 	public static final String FancyMenu_MODID = "fancymenu";
 	public static final String FirstAid_MODID = "firstaid";
 	public static final String FoamFix_MODID = "foamfix";
 	public static final String FoodExpansion_MODID = "foodexpansion";
 	public static final String ForgottenItems_MODID = "forgottenitems";
+	public static final String GalactiCraft_MODID = "galacticraftcore";
+	public static final String InControl_MODID = "incontrol";
 	public static final String InfernalMobs_MODID = "infernalmobs";
 	public static final String Inspirations_MODID = "inspirations";
 	public static final String ItemPhysics_MODID = "itemphysic";
@@ -76,6 +80,8 @@ public abstract class ModLoadedUtil {
 	private static Boolean charmLoaded = null;
 	private static Boolean firstAidLoaded = null;
 	private static Boolean forgottenItemsLoaded = null;
+	private static Boolean galactiCraftLoaded = null;
+	private static Boolean inControlLoaded = null;
 	private static Boolean infernalMobsLoaded = null;
 	private static Boolean inspirationsLoaded = null;
 	private static Boolean optifineLoaded = null;
@@ -119,6 +125,16 @@ public abstract class ModLoadedUtil {
 	public static boolean isForgottenItemsLoaded() {
 		if(forgottenItemsLoaded == null) forgottenItemsLoaded = Loader.isModLoaded(ForgottenItems_MODID);
 		return forgottenItemsLoaded;
+	}
+	
+	public static boolean isGalactiCraftLoaded() {
+		if(galactiCraftLoaded == null) galactiCraftLoaded = Loader.isModLoaded(GalactiCraft_MODID);
+		return galactiCraftLoaded;
+	}
+
+	public static boolean isInControlLoaded() {
+		if(inControlLoaded == null) inControlLoaded = Loader.isModLoaded(InControl_MODID);
+		return inControlLoaded;
 	}
 	
 	public static boolean isInfernalMobsLoaded() {

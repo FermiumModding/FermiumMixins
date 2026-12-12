@@ -88,7 +88,7 @@ public abstract class NameGeneratorMixin extends WorldSavedData {
 			count = this.fermiummixins$usedNamesMap.getInt(name);
 		}
 		
-		this.fermiummixins$usedNamesMap.put(baseName, count+1);
+		if(!ConfigHandler.WAYSTONES_CONFIG.waystonesIgnoreUsedNames) this.fermiummixins$usedNamesMap.put(baseName, count+1);
 		this.markDirty();
 		return name;
 	}
@@ -99,6 +99,8 @@ public abstract class NameGeneratorMixin extends WorldSavedData {
 	 */
 	@Overwrite
 	public void readFromNBT(NBTTagCompound compound) {
+		if(ConfigHandler.WAYSTONES_CONFIG.waystonesIgnoreUsedNames) return;
+		
 		NBTTagList tagList = compound.getTagList("UsedNamesMap", 10);
 		for(int i = 0; i < tagList.tagCount(); ++i) {
 			NBTTagCompound comp = tagList.getCompoundTagAt(i);
@@ -112,6 +114,8 @@ public abstract class NameGeneratorMixin extends WorldSavedData {
 	 */
 	@Overwrite
 	public NBTTagCompound writeToNBT(NBTTagCompound compound) {
+		if(ConfigHandler.WAYSTONES_CONFIG.waystonesIgnoreUsedNames) return compound;
+		
 		NBTTagList tagList = new NBTTagList();
 		for(Map.Entry<String, Integer> entry : this.fermiummixins$usedNamesMap.entrySet()) {
 			NBTTagCompound comp = new NBTTagCompound();
