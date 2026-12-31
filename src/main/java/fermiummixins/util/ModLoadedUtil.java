@@ -85,6 +85,7 @@ public abstract class ModLoadedUtil {
 	private static Boolean infernalMobsLoaded = null;
 	private static Boolean inspirationsLoaded = null;
 	private static Boolean optifineLoaded = null;
+	private static Boolean openTerrainGeneratorLoaded = null;
 	private static Boolean quarkLoaded = null;
 	private static Boolean reskillableLoaded = null;
 	private static Boolean scalingHealthLoaded = null;
@@ -150,6 +151,11 @@ public abstract class ModLoadedUtil {
 	public static boolean isOptifineLoaded() {
 		if(optifineLoaded == null) optifineLoaded = FermiumRegistryAPI.isModPresent(Optifine_MODID);
 		return optifineLoaded;
+	}
+	
+	public static boolean isOpenTerrainGeneratorLoaded() {
+		if(openTerrainGeneratorLoaded == null) openTerrainGeneratorLoaded = Loader.isModLoaded(OpenTerrainGenerator_MODID);
+		return openTerrainGeneratorLoaded;
 	}
 	
 	public static boolean isQuarkLoaded() {

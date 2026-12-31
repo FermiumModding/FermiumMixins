@@ -8,4 +8,11 @@ public abstract class OpenTerrainGeneratorWrapper {
 		
 		Lock fermiummixins$getLock();
 	}
+	
+	public interface IStructureBlocks {
+		
+		void fermiummixins$allowUnloading();
+		
+		void fermiummixins$unloadBlocks();
+	}
 }

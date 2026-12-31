@@ -2,6 +2,7 @@ package fermiummixins;
 
 import fermiummixins.handlers.ConfigHandler;
 import fermiummixins.handlers.PacketHandler;
+import fermiummixins.util.StructureBlockCache;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.Instance;
 import net.minecraftforge.fml.common.SidedProxy;
@@ -40,5 +41,6 @@ public class FermiumMixins {
     @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
         ConfigHandler.clearBiomeCaches();
+        StructureBlockCache.unloadAll();
     }
 }

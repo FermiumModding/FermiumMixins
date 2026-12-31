@@ -11,6 +11,7 @@ import fermiummixins.handlers.charm.MagneticHandler;
 import fermiummixins.handlers.forgottenitems.VeinPickaxeHandler;
 import fermiummixins.handlers.galacticraft.SuffocationHandler;
 import fermiummixins.handlers.inspirations.MilkCooldownHandler;
+import fermiummixins.handlers.openterraingenerator.StructureBlockUnloadHandler;
 import fermiummixins.handlers.quark.ChestBoatDupeHandler;
 import fermiummixins.handlers.quark.RightClickSignEditHandler;
 import fermiummixins.handlers.reskillable.UndershirtHandler;
@@ -53,6 +54,9 @@ public class CommonProxy {
         }
         if(ConfigHandler.INSPIRATIONS_CONFIG.milkingCooldownFix && ModLoadedUtil.isInspirationsLoaded()) {
             MinecraftForge.EVENT_BUS.register(MilkCooldownHandler.class);
+        }
+        if(ConfigHandler.OPENTERRAINGENERATOR_CONFIG.unloadUnusedStructureBlocks && ModLoadedUtil.isOpenTerrainGeneratorLoaded()) {
+            MinecraftForge.EVENT_BUS.register(StructureBlockUnloadHandler.class);
         }
         if(ConfigHandler.QUARK_CONFIG.syncSignEditConfig && ModLoadedUtil.isQuarkLoaded()) {
             MinecraftForge.EVENT_BUS.register(RightClickSignEditHandler.class);
