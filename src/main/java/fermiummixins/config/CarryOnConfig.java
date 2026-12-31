@@ -14,8 +14,9 @@ public class CarryOnConfig {
 	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.carryon.chest.json", defaultValue = false)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.CarryOn_MODID,
+			targetVersionRange = "(,1.12.8)",
 			desired = true,
-			reason = "Requires mod to properly function"
+			reason = "Requires CarryOn before 1.12.8 (1.12.8+ is a rewrite without the targeted classes)"
 	)
 	public boolean ungeneratedChestPatch = false;
 	
@@ -25,8 +26,9 @@ public class CarryOnConfig {
 	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.carryon.position.json", defaultValue = false)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.CarryOn_MODID,
+			targetVersionRange = "(,1.12.8)",
 			desired = true,
-			reason = "Requires mod to properly function"
+			reason = "Requires CarryOn before 1.12.8 (1.12.8+ already fixes this)"
 	)
 	public boolean positionFix = false;
 	
@@ -36,8 +38,9 @@ public class CarryOnConfig {
 	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.carryon.pig.json", defaultValue = false)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.CarryOn_MODID,
+			targetVersionRange = "(,1.12.8)",
 			desired = true,
-			reason = "Requires mod to properly function"
+			reason = "Requires CarryOn before 1.12.8 (1.12.8+ is a rewrite without the targeted classes)"
 	)
 	public boolean saddledPigFix = false;
 	
@@ -47,8 +50,9 @@ public class CarryOnConfig {
 	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.carryon.chesthorse.json", defaultValue = false)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.CarryOn_MODID,
+			targetVersionRange = "(,1.12.8)",
 			desired = true,
-			reason = "Requires mod to properly function"
+			reason = "Requires CarryOn before 1.12.8 (1.12.8+ is a rewrite without the targeted classes)"
 	)
 	public boolean packAnimalInventoryFix = false;
 }

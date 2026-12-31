@@ -49,8 +49,9 @@ public class ItemPhysicsConfig {
 	)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.CarryOn_MODID,
+			targetVersionRange = "(,1.12.8)",
 			desired = true,
-			reason = "Requires mod to properly function"
+			reason = "Requires CarryOn before 1.12.8 (carried objects are not items in 1.12.8+)"
 	)
 	public boolean carryOnQFix = false;
 	
