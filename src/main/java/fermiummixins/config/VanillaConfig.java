@@ -26,6 +26,11 @@ public class VanillaConfig {
 	@Config.Name("MC-119971 Outdated Chunk Data Patch (Vanilla)")
 	@Config.RequiresMcRestart
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.outdatedchunkdata.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.ThalliumFixes_MODID,
+			desired = false,
+			reason = "Mod overwrites the chunk save queue with its own (queueChunkSaving), which already fixes this and conflicts with this patch"
+	)
 	public boolean outdatedChunkData = false;
 	
 	@Config.Comment("Makes water reduce fall distance per tick instead of forcing distance to 0")

@@ -72,6 +72,7 @@ public abstract class ModLoadedUtil {
 	public static final String SpawnerControl_MODID = "spawnercontrol";
 	public static final String Switchbow_MODID = "switchbow";
 	public static final String TestDummy_MODID = "testdummy";
+	public static final String ThalliumFixes_MODID = "thalliumfixes";
 	public static final String Toolbelt_MODID = "toolbelt";
 	public static final String TrumpetSkeleton_MODID = "trumpetskeleton";
 	public static final String Waystones_MODID = "waystones";
