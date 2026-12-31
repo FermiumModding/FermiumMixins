@@ -6,7 +6,6 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "openterraingenerator.ReplacedBlocksMatrix_WorldGenCrashMixin",
-    "openterraingenerator.SmoothingAreaColumn_WorldGenCrashMixin"
+    "openterraingenerator.PlantGen_PerformanceMixin"
   ]
 }

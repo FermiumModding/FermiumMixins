@@ -30,48 +30,29 @@ public class OpenTerrainGeneratorConfig {
 	)
 	public boolean forceDisablePregenerator = false;
 	
-	@Config.Comment("Adds additional checks to help prevent OpenTerrainGenerator's SaveToDisk crashing during pregeneration")
-	@Config.Name("Save To Disk Crash Improvement (OpenTerrainGenerator)")
+	@Config.Comment("Only seeds the random of isle biomes when they can actually spawn, improves chunk generation speed with the same results" + "\n" +
+			"Requires OpenTerrainGenerator v9.10 or newer")
+	@Config.Name("Biome Layer Performance (OpenTerrainGenerator)")
 	@Config.RequiresMcRestart
-	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.savetodiskcrash.json", defaultValue = false)
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.biomelayerperformance.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
+			targetVersionRange = "[v9.10,)",
+			desired = true,
+			reason = "Requires OpenTerrainGenerator v9.10 or newer"
+	)
+	public boolean biomeLayerPerformance = false;
+	
+	@Config.Comment("Only checks the block below a plant when the block itself is air, improves chunk generation speed with the same results")
+	@Config.Name("Plant Generation Performance (OpenTerrainGenerator)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.plantperformance.json", defaultValue = false)
 	@MixinConfig.CompatHandling(
 			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
 			desired = true,
 			reason = "Requires mod to properly function"
 	)
-	public boolean saveToDiskCrashImprovement = false;
-	
-	@Config.Comment("Seconds that populate should wait to try to lock (Do not modify this if you do not know what you are doing)" + "\n" +
-			"Requires \"Save To Disk Crash Improvement (OpenTerrainGenerator)\" enabled")
-	@Config.Name("Populate Lock Time")
-	public int populateLockTime = 10;
-	
-	@Config.Comment("Seconds that saveToDisk should wait to try to lock (Do not modify this if you do not know what you are doing)" + "\n" +
-			"Requires \"Save To Disk Crash Improvement (OpenTerrainGenerator)\" enabled")
-	@Config.Name("SaveToDisk Lock Time")
-	public int saveToDiskLockTime = 10;
-	
-	@Config.Comment("Adds additional checks to help prevent OpenTerrainGenerator crashing during world-gen")
-	@Config.Name("World Gen Crash Improvement (OpenTerrainGenerator)")
-	@Config.RequiresMcRestart
-	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.worldgencrash.json", defaultValue = false)
-	@MixinConfig.CompatHandling(
-			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
-			desired = true,
-			reason = "Requires mod to properly function"
-	)
-	public boolean worldGenCrashImprovement = false;
-	
-	@Config.Comment("Improves world load speed on large maps such as pregenerated servers")
-	@Config.Name("CustomStructureCache Improve Load Speed (OpenTerrainGenerator)")
-	@Config.RequiresMcRestart
-	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.cacheloadspeed.json", defaultValue = false)
-	@MixinConfig.CompatHandling(
-			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
-			desired = true,
-			reason = "Requires mod to properly function"
-	)
-	public boolean improveLoadSpeed = false;
+	public boolean plantGenerationPerformance = false;
 	
 	@Config.Comment("Shares identical biome block replacement entries between y levels to save on a significant amount of memory" + "\n" +
 			"Only affects newer versions of OpenTerrainGenerator such as 9.10, does nothing on older versions such as 9.5")

@@ -159,6 +159,12 @@ public class VanillaConfig {
 	@Config.Name("Fix Weather Reset on Sleep Conditionally")
 	public boolean stopSleepResettingWeatherConditionally = true;
 	
+	@Config.Comment("Checks the session lock file at most every 5 seconds per dimension when saving chunks instead of for every chunk")
+	@Config.Name("Session Lock Check Interval (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.sessionlockinterval.json", defaultValue = false)
+	public boolean sessionLockInterval = false;
+	
 	@Config.Comment("Caches System.currentTimeMillis per tick for use by WorldBorder::getDiameter for performance")
 	@Config.Name("World Border Time Cache (Vanilla)")
 	@Config.RequiresMcRestart

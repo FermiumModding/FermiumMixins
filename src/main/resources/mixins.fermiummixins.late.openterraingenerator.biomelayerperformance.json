@@ -6,7 +6,6 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "openterraingenerator.ObjectSpawner_SaveToDiskCrashMixin",
-    "openterraingenerator.CustomStructureCache_SaveToDiskCrashMixin"
+    "openterraingenerator.LayerBiomeInBiome_PerformanceMixin"
   ]
 }
