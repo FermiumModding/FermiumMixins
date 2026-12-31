@@ -18,4 +18,15 @@ public class BiomesOPlentyConfig {
 			reason = "Requires mod to properly function"
 	)
 	public boolean preventNetherWaspFarming = false;
+	
+	@Config.Comment("Checks if plants are able to see the sky before checking their light level, improves chunk generation speed with the same results")
+	@Config.Name("Plant Light Check Performance (BiomesOPlenty)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.biomesoplenty.plantlightperformance.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.BiomesOPlenty_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean plantLightCheckPerformance = false;
 }

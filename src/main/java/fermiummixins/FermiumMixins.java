@@ -2,12 +2,15 @@ package fermiummixins;
 
 import fermiummixins.handlers.ConfigHandler;
 import fermiummixins.handlers.PacketHandler;
+import fermiummixins.util.ModLoadedUtil;
 import fermiummixins.util.StructureBlockCache;
+import fermiummixins.wrapper.RoguelikeDungeonsWrapper;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.Instance;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent;
 import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,8 +42,14 @@ public class FermiumMixins {
     }
 
     @Mod.EventHandler
+    public void serverAboutToStart(FMLServerAboutToStartEvent event) {
+        if(ConfigHandler.ROGUELIKEDUNGEONS_CONFIG.dungeonSettingsLoadingPerformance && ModLoadedUtil.isRoguelikeDungeonsLoaded()) RoguelikeDungeonsWrapper.loadSettings();
+    }
+
+    @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
         ConfigHandler.clearBiomeCaches();
         StructureBlockCache.unloadAll();
+        RoguelikeDungeonsWrapper.loadedSettings = null;
     }
 }

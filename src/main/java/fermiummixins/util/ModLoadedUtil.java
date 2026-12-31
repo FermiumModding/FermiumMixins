@@ -63,6 +63,7 @@ public abstract class ModLoadedUtil {
 	public static final String ReachFix_MODID = "reachfix";
 	public static final String RecurrentComplex_MODID = "reccomplex";
 	public static final String Reskillable_MODID = "reskillable";
+	public static final String RoguelikeDungeons_MODID = "roguelike";
 	public static final String RoughTweaks_MODID = "roughtweaks";
 	public static final String ScalingHealth_MODID = "scalinghealth";
 	public static final String SereneSeasons_MODID = "sereneseasons";
@@ -91,6 +92,7 @@ public abstract class ModLoadedUtil {
 	private static Boolean quarkLoaded = null;
 	private static Boolean recurrentComplexLoaded = null;
 	private static Boolean reskillableLoaded = null;
+	private static Boolean roguelikeDungeonsLoaded = null;
 	private static Boolean scalingHealthLoaded = null;
 	private static Boolean setBonusLoaded = null;
 	private static Boolean simpleDifficultyLoaded = null;
@@ -174,6 +176,11 @@ public abstract class ModLoadedUtil {
 	public static boolean isReskillableLoaded() {
 		if(reskillableLoaded == null) reskillableLoaded = Loader.isModLoaded(Reskillable_MODID);
 		return reskillableLoaded;
+	}
+	
+	public static boolean isRoguelikeDungeonsLoaded() {
+		if(roguelikeDungeonsLoaded == null) roguelikeDungeonsLoaded = Loader.isModLoaded(RoguelikeDungeons_MODID);
+		return roguelikeDungeonsLoaded;
 	}
 	
 	public static boolean isScalingHealthLoaded() {

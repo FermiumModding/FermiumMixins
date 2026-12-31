@@ -161,6 +161,9 @@ public class ConfigHandler {
 	@Config.Name("Reskillable Config")
 	public static final ReskillableConfig RESKILLABLE_CONFIG = new ReskillableConfig();
 	
+	@Config.Name("RoguelikeDungeons Config")
+	public static final RoguelikeDungeonsConfig ROGUELIKEDUNGEONS_CONFIG = new RoguelikeDungeonsConfig();
+	
 	@Config.Name("RoughTweaks Config")
 	public static final RoughTweaksConfig ROUGHTWEAKS_CONFIG = new RoughTweaksConfig();
 	
