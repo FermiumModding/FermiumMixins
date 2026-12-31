@@ -72,4 +72,27 @@ public class OpenTerrainGeneratorConfig {
 			reason = "Requires mod to properly function"
 	)
 	public boolean improveLoadSpeed = false;
+	
+	@Config.Comment("Shares identical biome block replacement entries between y levels to save on a significant amount of memory" + "\n" +
+			"Only affects newer versions of OpenTerrainGenerator such as 9.10, does nothing on older versions such as 9.5")
+	@Config.Name("Share Replaced Block Entries (OpenTerrainGenerator)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.replacedblocksmemory.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean shareReplacedBlockEntries = false;
+	
+	@Config.Comment("Releases the unused capacity of custom object settings readers after they are flushed to save on memory")
+	@Config.Name("Trim Flushed Settings Readers (OpenTerrainGenerator)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.settingsreadermemory.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean trimFlushedSettingsReaders = false;
 }

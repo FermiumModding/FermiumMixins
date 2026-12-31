@@ -161,6 +161,9 @@ public class ConfigHandler {
 	@Config.Name("SereneSeasons Config")
 	public static final SereneSeasonsConfig SERENESEASONS_CONFIG = new SereneSeasonsConfig();
 	
+	@Config.Name("SetBonus Config")
+	public static final SetBonusConfig SETBONUS_CONFIG = new SetBonusConfig();
+	
 	@Config.Name("SimpleDifficulty Config")
 	public static final SimpleDifficultyConfig SIMPLEDIFFICULTY_CONFIG = new SimpleDifficultyConfig();
 	

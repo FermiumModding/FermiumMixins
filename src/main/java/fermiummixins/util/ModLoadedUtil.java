@@ -36,6 +36,7 @@ public abstract class ModLoadedUtil {
 	public static final String ElenaiDodge_MODID = "elenaidodge";
 	public static final String FancyBlockParticles_MODID = "fbp";
 	public static final String FancyMenu_MODID = "fancymenu";
+	public static final String FantasticLib_MODID = "fantasticlib";
 	public static final String FirstAid_MODID = "firstaid";
 	public static final String FoodExpansion_MODID = "foodexpansion";
 	public static final String ForgottenItems_MODID = "forgottenitems";
