@@ -194,6 +194,14 @@ public class ConfigHandler {
 		}
 	}
 
+	/**
+	 * Biome instances can be specific to a world, don't keep them loaded after the server stops
+	 */
+	public static void clearBiomeCaches() {
+		ConfigHandler.BETTERMINESHAFTS_CONFIG.clearBiomeCache();
+		ConfigHandler.VANILLA_CONFIG.clearBiomeCache();
+	}
+
 	public static void refreshConfigs(){
 		ConfigHandler.ADVANCEDROCKETRY_CONFIG.refreshConfig();
 		ConfigHandler.BETTERMINESHAFTS_CONFIG.refreshConfig();

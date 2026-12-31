@@ -7,7 +7,6 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.config.Config;
-import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -54,15 +53,17 @@ public class BetterMineshaftsConfig {
 	
 	public boolean isMineshaftsBlacklistedFromBiome(Biome biome) {
 		if(biome == null) return false;
-		if(this.mineshaftBiomeBlacklistMap == null) {
-			this.mineshaftBiomeBlacklistMap = new HashMap<>();
-			for(String name : this.betterMineshaftBiomeNameBlacklist) {
-				Biome reg = ForgeRegistries.BIOMES.getValue(new ResourceLocation(name));
-				if(reg != null) this.mineshaftBiomeBlacklistMap.put(reg, true);
-			}
-		}
+		if(this.mineshaftBiomeBlacklistMap == null) this.mineshaftBiomeBlacklistMap = new HashMap<>();
 		Boolean val = this.mineshaftBiomeBlacklistMap.get(biome);
 		if(val != null) return val;
+		
+		//Match by name instead of registry instance, biomes may be re-registered as new instances per world (OTG)
+		for(String name : this.betterMineshaftBiomeNameBlacklist) {
+			if(new ResourceLocation(name).equals(biome.getRegistryName())) {
+				this.mineshaftBiomeBlacklistMap.put(biome, true);
+				return true;
+			}
+		}
 		
 		Set<BiomeDictionary.Type> types = BiomeDictionary.getTypes(biome);
 		for(BiomeDictionary.Type type : this.getMineshaftBiomeTypesBlacklist()) {
@@ -84,6 +85,10 @@ public class BetterMineshaftsConfig {
 			}
 		}
 		return this.mineshaftBiomeTypeBlacklistSet;
+	}
+	
+	public void clearBiomeCache() {
+		this.mineshaftBiomeBlacklistMap = null;
 	}
 	
 	public void refreshConfig() {

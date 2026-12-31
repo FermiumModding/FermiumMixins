@@ -7,6 +7,7 @@ import net.minecraftforge.fml.common.Mod.Instance;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import fermiummixins.proxy.CommonProxy;
@@ -34,5 +35,10 @@ public class FermiumMixins {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         ConfigHandler.refreshConfigs();
+    }
+
+    @Mod.EventHandler
+    public void serverStopped(FMLServerStoppedEvent event) {
+        ConfigHandler.clearBiomeCaches();
     }
 }

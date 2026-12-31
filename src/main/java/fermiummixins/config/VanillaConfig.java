@@ -695,15 +695,17 @@ public class VanillaConfig {
 	
 	public boolean isMineshaftsBlacklistedFromBiome(Biome biome) {
 		if(biome == null) return false;
-		if(this.mineshaftBiomeBlacklistMap == null) {
-			this.mineshaftBiomeBlacklistMap = new HashMap<>();
-			for(String name : this.mineshaftBiomeNameBlacklist) {
-				Biome reg = ForgeRegistries.BIOMES.getValue(new ResourceLocation(name));
-				if(reg != null) this.mineshaftBiomeBlacklistMap.put(reg, true);
-			}
-		}
+		if(this.mineshaftBiomeBlacklistMap == null) this.mineshaftBiomeBlacklistMap = new HashMap<>();
 		Boolean val = this.mineshaftBiomeBlacklistMap.get(biome);
 		if(val != null) return val;
+		
+		//Match by name instead of registry instance, biomes may be re-registered as new instances per world (OTG)
+		for(String name : this.mineshaftBiomeNameBlacklist) {
+			if(new ResourceLocation(name).equals(biome.getRegistryName())) {
+				this.mineshaftBiomeBlacklistMap.put(biome, true);
+				return true;
+			}
+		}
 		
 		Set<BiomeDictionary.Type> types = BiomeDictionary.getTypes(biome);
 		for(BiomeDictionary.Type type : this.getMineshaftBiomeTypesBlacklist()) {
@@ -728,15 +730,17 @@ public class VanillaConfig {
 	}
 	
 	public boolean isRespawnBlacklistedFromBiome(Biome biome) {
-		if(this.respawnBiomeBlacklistMap == null) {
-			this.respawnBiomeBlacklistMap = new HashMap<>();
-			for(String name : this.respawnProtectionBiomeBlacklist) {
-				Biome reg = ForgeRegistries.BIOMES.getValue(new ResourceLocation(name));
-				if(reg != null) this.respawnBiomeBlacklistMap.put(reg, true);
-			}
-		}
+		if(this.respawnBiomeBlacklistMap == null) this.respawnBiomeBlacklistMap = new HashMap<>();
 		Boolean val = this.respawnBiomeBlacklistMap.get(biome);
 		if(val != null) return val;
+		
+		//Match by name instead of registry instance, biomes may be re-registered as new instances per world (OTG)
+		for(String name : this.respawnProtectionBiomeBlacklist) {
+			if(new ResourceLocation(name).equals(biome.getRegistryName())) {
+				this.respawnBiomeBlacklistMap.put(biome, true);
+				return true;
+			}
+		}
 		
 		Set<BiomeDictionary.Type> types = BiomeDictionary.getTypes(biome);
 		for(BiomeDictionary.Type type : this.getRespawnBiomeTypeBlacklistSet()) {
@@ -804,6 +808,11 @@ public class VanillaConfig {
 
 	public void putCachedVanillaEntityViewDistanceOverride(Entity entity, int range) {
 		this.vanillaEntityViewDistanceOverrideCache.put(entity.getClass(), range);
+	}
+	
+	public void clearBiomeCache() {
+		this.mineshaftBiomeBlacklistMap = null;
+		this.respawnBiomeBlacklistMap = null;
 	}
 	
 	public void refreshConfig() {
