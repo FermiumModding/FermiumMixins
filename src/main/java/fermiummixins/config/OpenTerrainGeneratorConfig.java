@@ -43,7 +43,8 @@ public class OpenTerrainGeneratorConfig {
 	)
 	public boolean biomeLayerPerformance = false;
 	
-	@Config.Comment("Reuses chunk and material lookups while checking if a tree or other BO3 object can spawn, improves chunk generation speed with the same results" + "\n" +
+	@Config.Comment("Reuses chunk, material and rotation lookups while spawning trees and other BO3 objects, and skips placing blocks that are already there" + "\n" +
+			"Improves chunk generation speed with the same results" + "\n" +
 			"Requires OpenTerrainGenerator v9.10 or newer")
 	@Config.Name("Tree Generation Performance (OpenTerrainGenerator)")
 	@Config.RequiresMcRestart
@@ -80,6 +81,20 @@ public class OpenTerrainGeneratorConfig {
 			reason = "Requires mod to properly function"
 	)
 	public boolean plantGenerationPerformance = false;
+	
+	@Config.Comment("Stops structure and object files from being written back to disk every time they are loaded, reduces lag spikes during chunk generation" + "\n" +
+			"Files using an older format will no longer be updated, except for BO4 files still using the bo3 extension" + "\n" +
+			"Requires OpenTerrainGenerator v9.10 or newer")
+	@Config.Name("Skip Rewriting Structure Files (OpenTerrainGenerator)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.skipstructurerewrite.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
+			targetVersionRange = "[v9.10,)",
+			desired = true,
+			reason = "Requires OpenTerrainGenerator v9.10 or newer"
+	)
+	public boolean skipRewritingStructureFiles = false;
 	
 	@Config.Comment("Shares identical biome block replacement entries between y levels to save on a significant amount of memory" + "\n" +
 			"Only affects newer versions of OpenTerrainGenerator such as 9.10, does nothing on older versions such as 9.5")

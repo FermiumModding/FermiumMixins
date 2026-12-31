@@ -32,4 +32,40 @@ public class RecurrentComplexConfig {
 			reason = "Requires mod to properly function"
 	)
 	public boolean reuseStructureData = false;
+	
+	@Config.Comment("Reuses results while blending structures into the terrain instead of calculating them again for each side of a block" + "\n" +
+			"Reduces lag spikes when generating structures, with the same results")
+	@Config.Name("Structure Blur Performance (RecurrentComplex)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.recurrentcomplex.blurperformance.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.RecurrentComplex_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean structureBlurPerformance = false;
+	
+	@Config.Comment("Checks which rooms of a maze can be connected with less work and temporary objects" + "\n" +
+			"Reduces lag spikes when generating mazes, with the same results")
+	@Config.Name("Maze Generation Performance (RecurrentComplex)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.recurrentcomplex.mazeperformance.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.RecurrentComplex_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean mazeGenerationPerformance = false;
+	
+	@Config.Comment("Checks the transformers of a structure for each of its blocks with less temporary objects" + "\n" +
+			"Improves structure generation speed with the same results")
+	@Config.Name("Structure Transformer Performance (RecurrentComplex)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.recurrentcomplex.transformerperformance.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.RecurrentComplex_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean structureTransformerPerformance = false;
 }

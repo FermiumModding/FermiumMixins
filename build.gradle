@@ -127,6 +127,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:baubles-${baubles_version}")
     compileOnly fg.deobf("curse.maven:creativecore-${creativecore_version}")
     compileOnly fg.deobf("curse.maven:fantasticlib-${fantasticlib_version}")
+    compileOnly fg.deobf("curse.maven:ivtoolkit-${ivtoolkit_version}")
     compileOnly fg.deobf("curse.maven:librarianlib-${librarianlib_version}")
     compileOnly fg.deobf("curse.maven:mantle-${mantle_version}")
     compileOnly ("com.github.mcjty:mcjtytools:${mcjtytools_version}")

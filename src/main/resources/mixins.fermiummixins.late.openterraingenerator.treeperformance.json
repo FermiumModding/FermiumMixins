@@ -6,6 +6,8 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "openterraingenerator.BO3_PerformanceMixin"
+    "openterraingenerator.BlockContainerWithoutTag_PerformanceMixin",
+    "openterraingenerator.BO3_PerformanceMixin",
+    "openterraingenerator.OTGChunkGenerator_PerformanceMixin"
   ]
 }
