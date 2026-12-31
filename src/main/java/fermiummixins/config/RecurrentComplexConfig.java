@@ -10,7 +10,8 @@ public class RecurrentComplexConfig {
 	
 	@Config.Comment("Keeps the blocks of large loaded structures compressed in memory, and only decompresses them while they are being used" + "\n" +
 			"Saves a significant amount of memory with large structures, but makes loading them for generation slightly slower" + "\n" +
-			"Recommended to be used with \"Reuse Structure Data During Generation (RecurrentComplex)\"")
+			"Recommended to be used with \"Reuse Structure Data During Generation (RecurrentComplex)\"" + "\n" +
+			"Not recommended to be used with \"recurrent_complex_template_cache\" from Worldgen Mixins, as it keeps uncompressed copies in memory")
 	@Config.Name("Compress Loaded Structures (RecurrentComplex)")
 	@Config.RequiresMcRestart
 	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.recurrentcomplex.compressstructures.json", defaultValue = false)

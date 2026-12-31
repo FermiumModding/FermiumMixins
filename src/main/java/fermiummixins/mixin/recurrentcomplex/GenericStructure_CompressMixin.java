@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.io.IOException;
 
 @Pseudo
-@Mixin(targets = "ivorius.reccomplex.world.gen.feature.structure.generic.GenericStructure", remap = false)
+@Mixin(targets = "ivorius.reccomplex.world.gen.feature.structure.generic.GenericStructure", remap = false, priority = 1001) // 1001 to be valid after worldgen_mixins overwrite
 public abstract class GenericStructure_CompressMixin implements RecurrentComplexWrapper.ICompressedStructure {
 	
 	//Small structures such as trees are generated often and barely use any memory
