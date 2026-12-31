@@ -7,7 +7,6 @@
   "minVersion": "0.8",
   "mixins": [
     "openterraingenerator.BlockContainerWithoutTag_PerformanceMixin",
-    "openterraingenerator.BO3_PerformanceMixin",
-    "openterraingenerator.OTGChunkGenerator_PerformanceMixin"
+    "openterraingenerator.BO3_PerformanceMixin"
   ]
 }

@@ -9,7 +9,8 @@ import com.pg85.otg.forge.materials.ForgeMaterialData;
 import com.pg85.otg.util.materials.MaterialSet;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.world.chunk.BlockStateContainer;
-import net.minecraft.world.chunk.BlockStatePaletteRegistry;
+import net.minecraft.world.chunk.BlockStatePaletteHashMap;
+import net.minecraft.world.chunk.BlockStatePaletteLinear;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IBlockStatePalette;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
@@ -72,10 +73,15 @@ public abstract class OpenTerrainGeneratorWrapper {
 		public LocalMaterialData material;
 		public LocalMaterialData checkedMaterial;
 		public boolean isSourceBlock;
-		//Only set once the object is known to be large enough to check whole sections
-		public MaterialSet sectionSourceBlocks;
-		public long checkedSections;
-		public final LocalMaterialData[] sectionMaterials = new LocalMaterialData[64];
+		//Only created once the object is known to be large enough to check whole sections, as most objects are small or fail right away
+		public LocalMaterialData[] sectionMaterials;
+		private MaterialSet sectionSourceBlocks;
+		private long checkedSections;
+		
+		public void useSections(MaterialSet sourceBlocks) {
+			this.sectionSourceBlocks = sourceBlocks;
+			this.sectionMaterials = new LocalMaterialData[64];
+		}
 		
 		/**
 		 * Returns a source block from the section if everything in it is a source block, or null if each block has to be checked
@@ -92,13 +98,20 @@ public abstract class OpenTerrainGeneratorWrapper {
 		private static LocalMaterialData findSectionMaterial(ExtendedBlockStorage storage, MaterialSet sourceBlocks) {
 			if(storage == null) return null;
 			IBlockStatePalette palette = getPalette(storage.getData());
-			//Larger sections use the ids of all existing blocks instead of their own
-			if(palette == null || palette instanceof BlockStatePaletteRegistry) return null;
+			//Only vanilla palettes have a known maximum size, the registry palette contains every existing block instead of the ones in the section
+			int size;
+			if(palette instanceof BlockStatePaletteLinear) size = 16;
+			else if(palette instanceof BlockStatePaletteHashMap) size = 256;
+			else return null;
+			//More entries than vanilla is able to have, the size was changed by another mod
+			if(palette.getBlockState(size) != null) return null;
 			
 			LocalMaterialData material = null;
-			for(int i = 0; i < 256; i++) {
+			for(int i = 0; i < size; i++) {
 				IBlockState state = palette.getBlockState(i);
-				if(state == null) break;
+				//Not always the end, blocks that no longer exist can leave an empty entry in between
+				//They are read as air, which is always the first entry
+				if(state == null) continue;
 				material = ForgeMaterialData.ofMinecraftBlockState(state);
 				if(!sourceBlocks.contains(material)) return null;
 			}

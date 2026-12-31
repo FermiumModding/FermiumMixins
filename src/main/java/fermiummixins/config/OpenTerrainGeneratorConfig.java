@@ -43,7 +43,7 @@ public class OpenTerrainGeneratorConfig {
 	)
 	public boolean biomeLayerPerformance = false;
 	
-	@Config.Comment("Reuses chunk, material and rotation lookups while spawning trees and other BO3 objects, and skips placing blocks that are already there" + "\n" +
+	@Config.Comment("Reuses chunk, material and rotation lookups while spawning trees and other BO3 objects" + "\n" +
 			"Improves chunk generation speed with the same results" + "\n" +
 			"Requires OpenTerrainGenerator v9.10 or newer")
 	@Config.Name("Tree Generation Performance (OpenTerrainGenerator)")

@@ -165,6 +165,12 @@ public class VanillaConfig {
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.sessionlockinterval.json", defaultValue = false)
 	public boolean sessionLockInterval = false;
 	
+	@Config.Comment("Skips checking light values when setting a block to the state it already has, which mostly happens when generated structures overlap")
+	@Config.Name("Skip Setting Unchanged Blocks (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.skipunchangedblocks.json", defaultValue = false)
+	public boolean skipSettingUnchangedBlocks = false;
+	
 	@Config.Comment("Caches System.currentTimeMillis per tick for use by WorldBorder::getDiameter for performance")
 	@Config.Name("World Border Time Cache (Vanilla)")
 	@Config.RequiresMcRestart

@@ -62,7 +62,7 @@ public abstract class BO3_PerformanceMixin {
 			lookup.chunks[index] = chunk;
 		}
 		
-		if(lookup.sectionSourceBlocks != null) {
+		if(lookup.sectionMaterials != null) {
 			LocalMaterialData sectionMaterial = lookup.getSectionMaterial(chunk, index, y >> 4);
 			if(sectionMaterial != null) return sectionMaterial;
 		}
@@ -87,7 +87,7 @@ public abstract class BO3_PerformanceMixin {
 		if(material != lookup.checkedMaterial) {
 			lookup.isSourceBlock = sourceBlocks.contains(material);
 			//The source blocks are only available here, so sections are used after the first block
-			if(lookup.checkedMaterial == null && this.getSettings().blockCount() >= fermiummixins$LARGE_BLOCK_COUNT) lookup.sectionSourceBlocks = sourceBlocks;
+			if(lookup.checkedMaterial == null && this.getSettings().blockCount() >= fermiummixins$LARGE_BLOCK_COUNT) lookup.useSections(sourceBlocks);
 			lookup.checkedMaterial = material;
 		}
 		return lookup.isSourceBlock;
