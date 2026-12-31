@@ -523,6 +523,13 @@ public class VanillaConfig {
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.fallblocktick.json", defaultValue = false)
 	public boolean fallingBlockTickPerformance = false;
 	
+	@Config.Comment("Only checks the movement of dropped items every fourth tick while they are laying still on the ground, similar to newer versions" + "\n" +
+			"Items can take up to 3 ticks longer to react to changes around them, such as the block below them being removed")
+	@Config.Name("Resting Item Tick Performance (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.restingitemtick.json", defaultValue = false)
+	public boolean restingItemTickPerformance = false;
+	
 	@Config.Comment("Suppresses checking and logging of OpenGL errors for performance" + "\n" +
 			"Warning: Do not report render errors to anyone while this option is enabled, disable this first in order to get a correct error log")
 	@Config.Name("Suppress OpenGL Error Checking (Vanilla)")
