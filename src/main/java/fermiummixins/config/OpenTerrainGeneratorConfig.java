@@ -56,6 +56,20 @@ public class OpenTerrainGeneratorConfig {
 	)
 	public boolean treeGenerationPerformance = false;
 	
+	@Config.Comment("Checks the light level of BO3 objects using the height map when possible, and otherwise only after their other checks passed" + "\n" +
+			"Avoids processing light updates multiple times while generating a chunk, improves chunk generation speed with the same results" + "\n" +
+			"Requires OpenTerrainGenerator v9.10 or newer")
+	@Config.Name("Light Check Performance (OpenTerrainGenerator)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.lightcheckperformance.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
+			targetVersionRange = "[v9.10,)",
+			desired = true,
+			reason = "Requires OpenTerrainGenerator v9.10 or newer"
+	)
+	public boolean lightCheckPerformance = false;
+	
 	@Config.Comment("Only checks the block below a plant when the block itself is air, improves chunk generation speed with the same results")
 	@Config.Name("Plant Generation Performance (OpenTerrainGenerator)")
 	@Config.RequiresMcRestart
