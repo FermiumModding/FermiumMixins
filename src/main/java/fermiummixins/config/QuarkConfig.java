@@ -215,6 +215,17 @@ public class QuarkConfig {
 	)
 	public boolean undergroundBiomeWallPerformance = false;
 	
+	@Config.Comment("Checks for the floor, ceiling and walls of underground biomes with less work, improves chunk generation speed with the same results")
+	@Config.Name("Underground Biome Block Check Performance (Quark)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.quark.undergroundblockcheck.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.Quark_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean undergroundBiomeBlockCheckPerformance = false;
+	
 	@Config.Comment("Note down whitelisted GUI classes in Quarks Chest Search Bar configs and how many pixels the searchbar should be moved downwards in it.\n" +
 			"Pattern: I:some.kinda.mod.SomeGui=69")
 	@Config.Name("Chest Search Bar Y Offset Overrides (Quark)")

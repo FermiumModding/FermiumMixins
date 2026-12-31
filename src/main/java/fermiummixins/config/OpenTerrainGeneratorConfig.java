@@ -71,6 +71,18 @@ public class OpenTerrainGeneratorConfig {
 	)
 	public boolean lightCheckPerformance = false;
 	
+	@Config.Comment("Checks if an object fits inside the area being generated before comparing its blocks to the world" + "\n" +
+			"Improves chunk generation speed with the same results, mostly for presets that try to spawn many large objects")
+	@Config.Name("Object Size Check Performance (OpenTerrainGenerator)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.objectsizecheck.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean objectSizeCheckPerformance = false;
+	
 	@Config.Comment("Only checks the block below a plant when the block itself is air, improves chunk generation speed with the same results")
 	@Config.Name("Plant Generation Performance (OpenTerrainGenerator)")
 	@Config.RequiresMcRestart

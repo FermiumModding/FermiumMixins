@@ -2,10 +2,12 @@ package fermiummixins.wrapper;
 
 import com.pg85.otg.common.LocalMaterialData;
 import com.pg85.otg.configuration.customobjects.CustomObjectConfigFile;
+import com.pg85.otg.customobjects.bo3.bo3function.BO3BlockFunction;
 import com.pg85.otg.customobjects.bo3.checks.BO3Check;
 import com.pg85.otg.customobjects.bo4.BO4Config;
 import com.pg85.otg.generator.biome.layers.LayerRNG;
 import com.pg85.otg.forge.materials.ForgeMaterialData;
+import com.pg85.otg.util.ChunkCoordinate;
 import com.pg85.otg.util.materials.MaterialSet;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.world.chunk.BlockStateContainer;
@@ -158,6 +160,42 @@ public abstract class OpenTerrainGeneratorWrapper {
 			this.y = y;
 			this.z = z;
 			this.next = next;
+		}
+	}
+	
+	/**
+	 * The area covered by the blocks of an object in one rotation, relative to its position
+	 */
+	public static class ObjectBounds {
+		
+		public final BO3BlockFunction[] blocks;
+		private int minX = Integer.MAX_VALUE;
+		private int minY = Integer.MAX_VALUE;
+		private int minZ = Integer.MAX_VALUE;
+		private int maxX = Integer.MIN_VALUE;
+		private int maxY = Integer.MIN_VALUE;
+		private int maxZ = Integer.MIN_VALUE;
+		
+		public ObjectBounds(BO3BlockFunction[] blocks, Iterable<BO3BlockFunction> rotatedBlocks) {
+			this.blocks = blocks;
+			for(BO3BlockFunction block : rotatedBlocks) {
+				this.minX = Math.min(this.minX, block.x());
+				this.minY = Math.min(this.minY, block.y());
+				this.minZ = Math.min(this.minZ, block.z());
+				this.maxX = Math.max(this.maxX, block.x());
+				this.maxY = Math.max(this.maxY, block.y());
+				this.maxZ = Math.max(this.maxZ, block.z());
+			}
+		}
+		
+		public boolean fits(int x, int y, int z, ChunkCoordinate chunkBeingPopulated) {
+			//Objects are able to only have branches or entities
+			if(this.blocks.length == 0) return true;
+			if(y + this.minY < 0 || y + this.maxY >= 256) return false;
+			if(chunkBeingPopulated == null) return true;
+			int chunkX = chunkBeingPopulated.getChunkX();
+			int chunkZ = chunkBeingPopulated.getChunkZ();
+			return x + this.minX >> 4 >= chunkX && x + this.maxX >> 4 <= chunkX + 1 && z + this.minZ >> 4 >= chunkZ && z + this.maxZ >> 4 <= chunkZ + 1;
 		}
 	}
 }
