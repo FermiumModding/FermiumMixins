@@ -60,6 +60,7 @@ public abstract class ModLoadedUtil {
 	public static final String Quark_MODID = "quark";
 	public static final String RandomPatches_MODID = "randompatches";
 	public static final String ReachFix_MODID = "reachfix";
+	public static final String RecurrentComplex_MODID = "reccomplex";
 	public static final String Reskillable_MODID = "reskillable";
 	public static final String RoughTweaks_MODID = "roughtweaks";
 	public static final String ScalingHealth_MODID = "scalinghealth";
@@ -87,6 +88,7 @@ public abstract class ModLoadedUtil {
 	private static Boolean optifineLoaded = null;
 	private static Boolean openTerrainGeneratorLoaded = null;
 	private static Boolean quarkLoaded = null;
+	private static Boolean recurrentComplexLoaded = null;
 	private static Boolean reskillableLoaded = null;
 	private static Boolean scalingHealthLoaded = null;
 	private static Boolean setBonusLoaded = null;
@@ -161,6 +163,11 @@ public abstract class ModLoadedUtil {
 	public static boolean isQuarkLoaded() {
 		if(quarkLoaded == null) quarkLoaded = Loader.isModLoaded(Quark_MODID);
 		return quarkLoaded;
+	}
+	
+	public static boolean isRecurrentComplexLoaded() {
+		if(recurrentComplexLoaded == null) recurrentComplexLoaded = Loader.isModLoaded(RecurrentComplex_MODID);
+		return recurrentComplexLoaded;
 	}
 	
 	public static boolean isReskillableLoaded() {

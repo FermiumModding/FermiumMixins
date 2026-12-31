@@ -14,6 +14,7 @@ import fermiummixins.handlers.inspirations.MilkCooldownHandler;
 import fermiummixins.handlers.openterraingenerator.StructureBlockUnloadHandler;
 import fermiummixins.handlers.quark.ChestBoatDupeHandler;
 import fermiummixins.handlers.quark.RightClickSignEditHandler;
+import fermiummixins.handlers.recurrentcomplex.StructureDataReuseHandler;
 import fermiummixins.handlers.reskillable.UndershirtHandler;
 import fermiummixins.handlers.spawnercontrol.SpawnerFarmingHandler;
 import fermiummixins.handlers.incontrol.InControlOptiFineHandler;
@@ -63,6 +64,9 @@ public class CommonProxy {
         }
         if(ConfigHandler.QUARK_CONFIG.chestBoatDupe && ModLoadedUtil.isQuarkLoaded()) {
             MinecraftForge.EVENT_BUS.register(ChestBoatDupeHandler.class);
+        }
+        if(ConfigHandler.RECURRENTCOMPLEX_CONFIG.reuseStructureData && ModLoadedUtil.isRecurrentComplexLoaded()) {
+            MinecraftForge.EVENT_BUS.register(StructureDataReuseHandler.class);
         }
         if(ConfigHandler.RESKILLABLE_CONFIG.undershirtCompat && ModLoadedUtil.isReskillableLoaded() && ModLoadedUtil.isFirstAidLoaded()) {
             MinecraftForge.EVENT_BUS.register(UndershirtHandler.class);

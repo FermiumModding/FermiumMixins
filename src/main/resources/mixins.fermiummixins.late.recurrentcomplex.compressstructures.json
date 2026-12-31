@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "fermiummixins.mixin",
+  "refmap": "mixins.fermiummixins.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "recurrentcomplex.CommandEditStructure_CompressMixin",
+    "recurrentcomplex.GenericStructure_CompressMixin",
+    "recurrentcomplex.OperationGenerateStructure_CompressMixin",
+    "recurrentcomplex.PacketEditStructureHandler_CompressMixin",
+    "recurrentcomplex.StructureSaveHandler_CompressMixin"
+  ]
+}

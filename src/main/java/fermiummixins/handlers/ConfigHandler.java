@@ -152,6 +152,9 @@ public class ConfigHandler {
 	@Config.Name("Quark Config")
 	public static final QuarkConfig QUARK_CONFIG = new QuarkConfig();
 	
+	@Config.Name("RecurrentComplex Config")
+	public static final RecurrentComplexConfig RECURRENTCOMPLEX_CONFIG = new RecurrentComplexConfig();
+	
 	@Config.Name("Reskillable Config")
 	public static final ReskillableConfig RESKILLABLE_CONFIG = new ReskillableConfig();
 	
