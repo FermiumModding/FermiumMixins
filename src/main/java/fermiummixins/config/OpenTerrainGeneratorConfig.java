@@ -30,7 +30,7 @@ public class OpenTerrainGeneratorConfig {
 	)
 	public boolean forceDisablePregenerator = false;
 	
-	@Config.Comment("Only seeds the random of isle biomes when they can actually spawn, improves chunk generation speed with the same results" + "\n" +
+	@Config.Comment("Only checks the isle biomes that can spawn between the surrounding biomes instead of all of them, improves chunk generation speed with the same results" + "\n" +
 			"Requires OpenTerrainGenerator v9.10 or newer")
 	@Config.Name("Biome Layer Performance (OpenTerrainGenerator)")
 	@Config.RequiresMcRestart
@@ -42,6 +42,19 @@ public class OpenTerrainGeneratorConfig {
 			reason = "Requires OpenTerrainGenerator v9.10 or newer"
 	)
 	public boolean biomeLayerPerformance = false;
+	
+	@Config.Comment("Reuses chunk and material lookups while checking if a tree or other BO3 object can spawn, improves chunk generation speed with the same results" + "\n" +
+			"Requires OpenTerrainGenerator v9.10 or newer")
+	@Config.Name("Tree Generation Performance (OpenTerrainGenerator)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.treeperformance.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
+			targetVersionRange = "[v9.10,)",
+			desired = true,
+			reason = "Requires OpenTerrainGenerator v9.10 or newer"
+	)
+	public boolean treeGenerationPerformance = false;
 	
 	@Config.Comment("Only checks the block below a plant when the block itself is air, improves chunk generation speed with the same results")
 	@Config.Name("Plant Generation Performance (OpenTerrainGenerator)")
