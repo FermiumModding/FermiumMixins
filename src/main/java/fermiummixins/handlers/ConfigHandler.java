@@ -119,6 +119,9 @@ public class ConfigHandler {
 	@Config.Name("JEI Config")
 	public static final JEIConfig JEI_CONFIG = new JEIConfig();
 	
+	@Config.Name("LoadingScreens Config")
+	public static final LoadingScreensConfig LOADINGSCREENS_CONFIG = new LoadingScreensConfig();
+	
 	@Config.Name("Locks Config")
 	public static final LocksConfig LOCKS_CONFIG = new LocksConfig();
 	
