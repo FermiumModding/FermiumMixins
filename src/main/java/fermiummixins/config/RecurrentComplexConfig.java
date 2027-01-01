@@ -58,6 +58,18 @@ public class RecurrentComplexConfig {
 	)
 	public boolean mazeGenerationPerformance = false;
 	
+	@Config.Comment("Stops generating a maze in the background once it reached \"mazeTimeout\" of Recurrent Complex, which otherwise only stops waiting for it" + "\n" +
+			"Those keep using a thread for up to several minutes and can fill up hundreds of megabytes of memory, even though their result is never used")
+	@Config.Name("Stop Timed Out Mazes (RecurrentComplex)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.recurrentcomplex.mazetimeout.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.RecurrentComplex_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean stopTimedOutMazes = false;
+	
 	@Config.Comment("Checks the transformers of a structure for each of its blocks with less temporary objects" + "\n" +
 			"Improves structure generation speed with the same results")
 	@Config.Name("Structure Transformer Performance (RecurrentComplex)")
