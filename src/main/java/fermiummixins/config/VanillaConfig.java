@@ -107,6 +107,13 @@ public class VanillaConfig {
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.duplicateparticles.json", defaultValue = false)
 	public boolean duplicateServerParticlesFix = false;
 	
+	@Config.Comment("Fixes items sometimes being invisible or in the wrong slot until the inventory is closed" + "\n" +
+			"Sends the inventory to the player again after clicking if the client could have gotten out of sync, also covers clicks from mods such as InventoryTweaks")
+	@Config.Name("Inventory Click Desync Fix (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.inventorysync.json", defaultValue = false)
+	public boolean inventoryClickDesyncFix = false;
+	
 	@Config.Comment("Patches MC-108469, created by EigenCraft Unofficial Patch")
 	@Config.Name("MC-108469 Chunk Entity List Patch (Vanilla)")
 	@Config.RequiresMcRestart

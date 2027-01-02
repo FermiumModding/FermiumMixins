@@ -113,6 +113,9 @@ public class ConfigHandler {
 	@Config.Name("Inspirations Config")
 	public static final InspirationsConfig INSPIRATIONS_CONFIG = new InspirationsConfig();
 	
+	@Config.Name("InventoryTweaks Config")
+	public static final InventoryTweaksConfig INVENTORYTWEAKS_CONFIG = new InventoryTweaksConfig();
+	
 	@Config.Name("ItemPhysics Config")
 	public static final ItemPhysicsConfig ITEMPHYSICS_CONFIG = new ItemPhysicsConfig();
 	
@@ -139,6 +142,9 @@ public class ConfigHandler {
 	
 	@Config.Name("MoBends Config")
 	public static final MoBendsConfig MOBENDS_CONFIG = new MoBendsConfig();
+	
+	@Config.Name("MouseTweaks Config")
+	public static final MouseTweaksConfig MOUSETWEAKS_CONFIG = new MouseTweaksConfig();
 	
 	@Config.Name("Neat Config")
 	public static final NeatConfig NEAT_CONFIG = new NeatConfig();

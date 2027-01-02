@@ -44,6 +44,7 @@ public abstract class ModLoadedUtil {
 	public static final String InControl_MODID = "incontrol";
 	public static final String InfernalMobs_MODID = "infernalmobs";
 	public static final String Inspirations_MODID = "inspirations";
+	public static final String InventoryTweaks_MODID = "inventorytweaks";
 	public static final String ItemPhysics_MODID = "itemphysic";
 	public static final String JEI_MODID = "jei";
 	public static final String LegendaryTooltips_MODID = "legendarytooltips";
@@ -53,6 +54,7 @@ public abstract class ModLoadedUtil {
 	public static final String LostCities_MODID = "lostcities";
 	public static final String LycanitesMobs_MODID = "lycanitesmobs";
 	public static final String MoBends_MODID = "mobends";
+	public static final String MouseTweaks_MODID = "mousetweaks";
 	public static final String Neat_MODID = "neat";
 	public static final String NetherAPI_MODID = "nether_api";
 	public static final String NoTreePunching_MODID = "notreepunching";
