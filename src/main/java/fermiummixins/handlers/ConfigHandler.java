@@ -185,6 +185,9 @@ public class ConfigHandler {
 	@Config.Name("ScalingHealth Config")
 	public static final ScalingHealthConfig SCALINGHEALTH_CONFIG = new ScalingHealthConfig();
 	
+	@Config.Name("ScapeAndRunParasites Config")
+	public static final ScapeAndRunParasitesConfig SCAPEANDRUNPARASITES_CONFIG = new ScapeAndRunParasitesConfig();
+	
 	@Config.Name("SereneSeasons Config")
 	public static final SereneSeasonsConfig SERENESEASONS_CONFIG = new SereneSeasonsConfig();
 	

@@ -71,6 +71,7 @@ public abstract class ModLoadedUtil {
 	public static final String RoughTweaks_MODID = "roughtweaks";
 	public static final String Rustic_MODID = "rustic";
 	public static final String ScalingHealth_MODID = "scalinghealth";
+	public static final String ScapeAndRunParasites_MODID = "srparasites";
 	public static final String SereneSeasons_MODID = "sereneseasons";
 	public static final String SetBonus_MODID = "setbonus";
 	public static final String SimpleDifficulty_MODID = "simpledifficulty";
