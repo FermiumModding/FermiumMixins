@@ -69,6 +69,7 @@ public abstract class ModLoadedUtil {
 	public static final String Reskillable_MODID = "reskillable";
 	public static final String RoguelikeDungeons_MODID = "roguelike";
 	public static final String RoughTweaks_MODID = "roughtweaks";
+	public static final String Rustic_MODID = "rustic";
 	public static final String ScalingHealth_MODID = "scalinghealth";
 	public static final String SereneSeasons_MODID = "sereneseasons";
 	public static final String SetBonus_MODID = "setbonus";

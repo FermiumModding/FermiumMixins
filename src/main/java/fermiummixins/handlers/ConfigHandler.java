@@ -179,6 +179,9 @@ public class ConfigHandler {
 	@Config.Name("RoughTweaks Config")
 	public static final RoughTweaksConfig ROUGHTWEAKS_CONFIG = new RoughTweaksConfig();
 	
+	@Config.Name("Rustic Config")
+	public static final RusticConfig RUSTIC_CONFIG = new RusticConfig();
+	
 	@Config.Name("ScalingHealth Config")
 	public static final ScalingHealthConfig SCALINGHEALTH_CONFIG = new ScalingHealthConfig();
 	
