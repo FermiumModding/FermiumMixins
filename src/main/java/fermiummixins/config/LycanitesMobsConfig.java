@@ -78,4 +78,32 @@ public class LycanitesMobsConfig {
 			reason = "Requires mod to properly function"
 	)
 	public boolean allowChargesInItemFrames = false;
+	
+	@Config.Comment("Remembers the blocks checked during a path search instead of reading them again for every step, improves performance with large creatures, does not change the paths")
+	@Config.Name("Path Search Cache (LycanitesMobs)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.lycanitesmobs.pathcache.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.LycanitesMobs_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean pathSearchCache = false;
+	
+	@Config.Comment("Makes creatures wait longer before searching for a path again when they can not reach their target, instead of repeating the search every few ticks")
+	@Config.Name("Failed Path Search Delay (LycanitesMobs)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.lycanitesmobs.pathbackoff.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.LycanitesMobs_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean failedPathSearchDelay = false;
+	
+	@Config.Comment("The maximum additional ticks creatures wait after repeatedly failing to find a path to their target" + "\n" +
+			"Requires \"Failed Path Search Delay (LycanitesMobs)\" enabled")
+	@Config.Name("Failed Path Search Max Delay")
+	@Config.RangeInt(min = 0, max = 200)
+	public int failedPathMaxDelay = 30;
 }
