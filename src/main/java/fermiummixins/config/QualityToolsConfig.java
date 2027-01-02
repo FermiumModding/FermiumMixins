@@ -45,4 +45,16 @@ public class QualityToolsConfig {
 			reason = "Requires mod to properly function"
 	)
 	public boolean fixReforgingCrash = false;
+	
+	@Config.Comment("Handles reforging packets on the server thread instead of the network thread, which could cause random crashes" + "\n" +
+			"Also only allows using reforging stations the player can reach")
+	@Config.Name("Packet Thread Safety Fix (QualityTools)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.qualitytools.packetthread.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.QualityTools_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean packetThreadFix = false;
 }

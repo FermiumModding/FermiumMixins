@@ -100,6 +100,13 @@ public class VanillaConfig {
 	)
 	public boolean particleRenderPatch = false;
 	
+	@Config.Comment("Stops the server from sending water splash and sprinting particles that the client already spawns by itself" + "\n" +
+			"Only useful with \"Particle Render Patch (Vanilla)\" or the identical RandomPatches feature enabled")
+	@Config.Name("Duplicate Server Particles Fix (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.duplicateparticles.json", defaultValue = false)
+	public boolean duplicateServerParticlesFix = false;
+	
 	@Config.Comment("Patches MC-108469, created by EigenCraft Unofficial Patch")
 	@Config.Name("MC-108469 Chunk Entity List Patch (Vanilla)")
 	@Config.RequiresMcRestart

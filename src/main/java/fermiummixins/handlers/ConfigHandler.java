@@ -173,6 +173,9 @@ public class ConfigHandler {
 	@Config.Name("RoughTweaks Config")
 	public static final RoughTweaksConfig ROUGHTWEAKS_CONFIG = new RoughTweaksConfig();
 	
+	@Config.Name("ScalingHealth Config")
+	public static final ScalingHealthConfig SCALINGHEALTH_CONFIG = new ScalingHealthConfig();
+	
 	@Config.Name("SereneSeasons Config")
 	public static final SereneSeasonsConfig SERENESEASONS_CONFIG = new SereneSeasonsConfig();
 	
@@ -193,6 +196,9 @@ public class ConfigHandler {
 	
 	@Config.Name("Toolbelt Config")
 	public static final ToolbeltConfig TOOLBELT_CONFIG = new ToolbeltConfig();
+	
+	@Config.Name("UndeadRising Config")
+	public static final UndeadRisingConfig UNDEADRISING_CONFIG = new UndeadRisingConfig();
 	
 	@Config.Name("Vanilla Config")
 	public static final VanillaConfig VANILLA_CONFIG = new VanillaConfig();

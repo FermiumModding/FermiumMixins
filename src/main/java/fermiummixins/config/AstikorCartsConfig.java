@@ -40,4 +40,15 @@ public class AstikorCartsConfig {
 			"Requires \"Boss Cart Prevention (AstikorCarts)\" enabled")
 	@Config.Name("All Mob Cart Prevention")
 	public boolean allMobCartPrevention = false;
+	
+	@Config.Comment("Handles cart GUI and slow toggle packets on the server thread instead of the network thread, which could cause random crashes")
+	@Config.Name("Packet Thread Safety Fix (AstikorCarts)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.astikorcarts.packetthread.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.AstikorCarts_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean packetThreadFix = false;
 }

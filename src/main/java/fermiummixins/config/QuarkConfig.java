@@ -263,4 +263,15 @@ public class QuarkConfig {
 			reason = "Requires mod to properly function"
 	)
 	public boolean enableChestSearchBarClear = false;
+	
+	@Config.Comment("Handles inventory sorting, hotbar swapping, item deleting, item favoriting, chest boat and other packets on the server thread instead of the network thread, which could cause random crashes or item desyncs")
+	@Config.Name("Packet Thread Safety Fix (Quark)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.quark.packetthread.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.Quark_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean packetThreadFix = false;
 }

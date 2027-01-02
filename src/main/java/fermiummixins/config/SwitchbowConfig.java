@@ -51,4 +51,16 @@ public class SwitchbowConfig {
 			reason = "Requires mod to properly function"
 	)
 	public boolean arrowLauncherNullStacks = false;
+	
+	@Config.Comment("Handles arrow selection and arrow dispenser packets on the server thread instead of the network thread, which could cause random crashes or item desyncs" + "\n" +
+			"Also only allows changing arrow dispensers the player can reach")
+	@Config.Name("Packet Thread Safety Fix (Switchbow)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.switchbow.packetthread.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.Switchbow_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean packetThreadFix = false;
 }

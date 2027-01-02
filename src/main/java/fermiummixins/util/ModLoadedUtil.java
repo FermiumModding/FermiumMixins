@@ -78,6 +78,7 @@ public abstract class ModLoadedUtil {
 	public static final String ThalliumFixes_MODID = "thalliumfixes";
 	public static final String Toolbelt_MODID = "toolbelt";
 	public static final String TrumpetSkeleton_MODID = "trumpetskeleton";
+	public static final String UndeadRising_MODID = "mod_lavacow";
 	public static final String Waystones_MODID = "waystones";
 	
 	private static Boolean betterQuestingStandardLoaded = null;
