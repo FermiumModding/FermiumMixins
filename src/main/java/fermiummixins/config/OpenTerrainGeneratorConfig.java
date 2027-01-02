@@ -156,4 +156,15 @@ public class OpenTerrainGeneratorConfig {
 	@Config.Name("Structure Blocks Idle Time")
 	@Config.RangeInt(min = 1, max = 86400)
 	public int structureBlocksIdleTime = 300;
+	
+	@Config.Comment("Fixes BO4 structures keeping all of their planning data in memory after they have finished being planned")
+	@Config.Name("Structure Planning Memory Leak Fix (OpenTerrainGenerator)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(lateMixin = "mixins.fermiummixins.late.openterraingenerator.structureplanleak.json", defaultValue = false)
+	@MixinConfig.CompatHandling(
+			modid = ModLoadedUtil.OpenTerrainGenerator_MODID,
+			desired = true,
+			reason = "Requires mod to properly function"
+	)
+	public boolean structurePlanningLeakFix = false;
 }

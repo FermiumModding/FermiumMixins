@@ -119,6 +119,9 @@ public class ConfigHandler {
 	@Config.Name("JEI Config")
 	public static final JEIConfig JEI_CONFIG = new JEIConfig();
 	
+	@Config.Name("LegendaryTooltips Config")
+	public static final LegendaryTooltipsConfig LEGENDARYTOOLTIPS_CONFIG = new LegendaryTooltipsConfig();
+	
 	@Config.Name("LevelUp2 Config")
 	public static final LevelUp2Config LEVELUP2_CONFIG = new LevelUp2Config();
 	
@@ -178,6 +181,9 @@ public class ConfigHandler {
 	
 	@Config.Name("SimpleDifficulty Config")
 	public static final SimpleDifficultyConfig SIMPLEDIFFICULTY_CONFIG = new SimpleDifficultyConfig();
+	
+	@Config.Name("SoundFilters Config")
+	public static final SoundFiltersConfig SOUNDFILTERS_CONFIG = new SoundFiltersConfig();
 	
 	@Config.Name("SpawnerControl Config")
 	public static final SpawnerControlConfig SPAWNERCONTROL_CONFIG = new SpawnerControlConfig();

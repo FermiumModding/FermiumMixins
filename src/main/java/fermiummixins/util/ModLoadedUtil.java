@@ -46,6 +46,7 @@ public abstract class ModLoadedUtil {
 	public static final String Inspirations_MODID = "inspirations";
 	public static final String ItemPhysics_MODID = "itemphysic";
 	public static final String JEI_MODID = "jei";
+	public static final String LegendaryTooltips_MODID = "legendarytooltips";
 	public static final String LevelUp2_MODID = "levelup2";
 	public static final String LoadingScreens_MODID = "loadingscreens";
 	public static final String Locks_MODID = "locks";
@@ -70,6 +71,7 @@ public abstract class ModLoadedUtil {
 	public static final String SereneSeasons_MODID = "sereneseasons";
 	public static final String SetBonus_MODID = "setbonus";
 	public static final String SimpleDifficulty_MODID = "simpledifficulty";
+	public static final String SoundFilters_MODID = "soundfilters";
 	public static final String SpawnerControl_MODID = "spawnercontrol";
 	public static final String Switchbow_MODID = "switchbow";
 	public static final String TestDummy_MODID = "testdummy";

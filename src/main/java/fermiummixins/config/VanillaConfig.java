@@ -357,6 +357,20 @@ public class VanillaConfig {
 	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.suppressreceivedpassengers.json", defaultValue = false)
 	public boolean suppressReceivedPassengersWarnings = false;
 	
+	@Config.Comment("Fixes entities removed by the server staying in the client's entity spawn queue, and in memory, until changing dimension or leaving" + "\n" +
+			"Happens when an entity is removed after the chunk it was in has already been unloaded by the client")
+	@Config.Name("Client Entity Spawn Queue Memory Leak Fix (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.spawnqueueleak.json", defaultValue = false)
+	public boolean spawnQueueLeakFix = false;
+	
+	@Config.Comment("Fixes unloaded mobs staying in memory, and still being checked on block changes, if their navigator was replaced while they were loaded" + "\n" +
+			"Affects mobs that switch how they move, such as Ice and Fire death worms, hippocampi, sirens, and sea serpents")
+	@Config.Name("Replaced Navigator Memory Leak Fix (Vanilla)")
+	@Config.RequiresMcRestart
+	@MixinConfig.MixinToggle(earlyMixin = "mixins.fermiummixins.early.vanilla.replacednavigatorleak.json", defaultValue = false)
+	public boolean replacedNavigatorLeakFix = false;
+	
 	@Config.Comment("Fixes dying then leaving a hardcore world without spectating first not properly unloading the world")
 	@Config.Name("Hardcore Game Over Unloading Fix (Vanilla)")
 	@Config.RequiresMcRestart
