@@ -119,6 +119,9 @@ public class ConfigHandler {
 	@Config.Name("JEI Config")
 	public static final JEIConfig JEI_CONFIG = new JEIConfig();
 	
+	@Config.Name("LevelUp2 Config")
+	public static final LevelUp2Config LEVELUP2_CONFIG = new LevelUp2Config();
+	
 	@Config.Name("LoadingScreens Config")
 	public static final LoadingScreensConfig LOADINGSCREENS_CONFIG = new LoadingScreensConfig();
 	

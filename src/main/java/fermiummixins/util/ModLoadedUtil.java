@@ -46,6 +46,7 @@ public abstract class ModLoadedUtil {
 	public static final String Inspirations_MODID = "inspirations";
 	public static final String ItemPhysics_MODID = "itemphysic";
 	public static final String JEI_MODID = "jei";
+	public static final String LevelUp2_MODID = "levelup2";
 	public static final String LoadingScreens_MODID = "loadingscreens";
 	public static final String Locks_MODID = "locks";
 	public static final String LostCities_MODID = "lostcities";
